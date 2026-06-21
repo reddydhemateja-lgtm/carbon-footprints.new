@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="EcoTrace AI — an AI-powered carbon footprint tracker that helps individuals understand, track, and reduce their environmental impact."/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';"/>
+<title>EcoTrace AI — Smart Carbon Footprint Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<!-- Non-render-blocking font load: fetch with low priority via media="print",
+     then assets/app.js swaps it to "all" once the page has loaded. Avoids
+     first paint waiting on an external font request, with no inline JS
+     (the swap is done from app.js to keep a strict no-inline-handlers CSP). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap"/>
+<link id="font-stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" media="print"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div id="aria-live-region" role="status" aria-live="polite"></div>
+
+<nav aria-label="Primary">
+  <div class="logo-wrap">
+    <div class="logo" aria-hidden="true">🌿</div>
+    <span class="brand">EcoTrace</span>
+    <span class="ai-badge">✨ AI-Powered</span>
+  </div>
+  <div class="nav-tabs" role="tablist" aria-label="App sections">
+    <button class="nav-tab active" data-nav="home" role="tab" aria-current="page">🏠 Home</button>
+    <button class="nav-tab" data-nav="calc" role="tab">📊 Calculator</button>
+    <button class="nav-tab" data-nav="ai" role="tab">🤖 AI Coach</button>
+    <button class="nav-tab" data-nav="plan" role="tab">📅 30-Day Plan</button>
+    <button class="nav-tab" data-nav="badges" role="tab">🏆 Achievements</button>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero" aria-labelledby="hero-heading">
+    <p class="hero-pill"><span aria-hidden="true">✨</span> AI-powered carbon intelligence</p>
+    <h1 id="hero-heading">Track, Understand &<br><span class="grad-text">Reduce Your Impact</span></h1>
+    <p class="hero-sub">India's first AI carbon coach — scan your bills, get personalised action plans, and join thousands reducing their footprint.</p>
+    <div class="hero-ctas">
+      <button class="btn-main btn-green" data-nav="calc">🌱 Start My Journey →</button>
+      <button class="btn-main btn-ghost" data-nav="ai">🤖 Chat with AI Coach</button>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Key statistics">
+    <div class="stat"><span class="n">4.7t</span><span class="l">Avg Indian CO₂/year</span></div>
+    <div class="stat"><span class="n">2.0t</span><span class="l">2050 climate target</span></div>
+    <div class="stat"><span class="n">AI</span><span class="l">Personalised insights</span></div>
+    <div class="stat"><span class="n">30%</span><span class="l">Reducible by lifestyle</span></div>
+  </section>
+
+  <section class="u-section-wrap" aria-labelledby="how-heading">
+    <div class="sh">
+      <p class="eyebrow">How It Works</p>
+      <h2 id="how-heading">Three steps, powered by AI</h2>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <div class="u-feature-icon" aria-hidden="true">📸</div>
+        <h3 class="u-card-title">Scan your bills</h3>
+        <p class="u-card-body">Upload your electricity or fuel bill — our AI reads the numbers automatically. No typing needed.</p>
+        <span class="tag tag-purple" class="u-mt-14">AI Vision</span>
+      </article>
+      <article class="card">
+        <div class="u-feature-icon" aria-hidden="true">🔮</div>
+        <h3 class="u-card-title">AI predicts your future</h3>
+        <p class="u-card-body">See how your footprint will change over 5 years — with and without taking action. Real projections, real stakes.</p>
+        <span class="tag tag-blue" class="u-mt-14">Predictive AI</span>
+      </article>
+      <article class="card">
+        <div class="u-feature-icon" aria-hidden="true">🎯</div>
+        <h3 class="u-card-title">Personalised 30-day plan</h3>
+        <p class="u-card-body">AI generates a custom action plan based on your biggest sources. Track daily, earn badges, build streaks.</p>
+        <span class="tag tag-green" class="u-mt-14">AI Coach</span>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- CALCULATOR -->
+<div class="page" id="page-calc">
+  <div class="sh">
+    <p class="eyebrow">Carbon Calculator</p>
+    <h2>Calculate Your Footprint</h2>
+    <p class="sh-sub">Use the AI bill scanner or enter your habits manually — then get your score instantly.</p>
+  </div>
+
+  <section class="card" style="margin-bottom:24px" aria-labelledby="scanner-heading">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <span style="font-size:20px" aria-hidden="true">📸</span>
+      <div>
+        <h3 id="scanner-heading" style="font-size:16px;font-weight:600;color:var(--s800)">AI Bill Scanner</h3>
+        <p style="font-size:13px;color:var(--s500)">Upload your electricity bill and AI will extract the units automatically</p>
+      </div>
+      <span class="tag tag-purple" class="u-ml-auto">✨ AI Powered</span>
+    </div>
+
+    <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Upload your electricity bill image or PDF">
+      <div class="upload-icon" aria-hidden="true">🧾</div>
+      <h4>Drop your bill here or click to upload</h4>
+      <p>Supports JPG, PNG, WEBP • max 8MB • AI reads the units automatically</p>
+      <input type="file" id="bill-input" accept="image/jpeg,image/png,image/webp" aria-label="Bill file input"/>
+    </div>
+
+    <div class="upload-error" id="upload-error" role="alert"></div>
+
+    <div class="ai-scanning" id="ai-scanning" role="status" aria-live="polite">
+      <div class="scan-spinner" aria-hidden="true"></div>
+      <p style="font-size:14px;color:var(--s600);font-weight:500">AI is reading your bill...</p>
+      <p style="font-size:12px;color:var(--s400);margin-top:4px">Extracting units consumed, billing period & amount</p>
+    </div>
+
+    <div class="bill-preview" id="bill-preview">
+      <div class="bill-success-row">
+        <span class="u-icon-20" aria-hidden="true">✅</span>
+        <strong class="bill-success-text">Bill scanned successfully!</strong>
+      </div>
+      <div class="bill-stats-grid">
+        <div class="u-stat-tile">
+          <div class="lbl">Units (kWh)</div>
+          <div class="val" id="extracted-units">—</div>
+        </div>
+        <div class="u-stat-tile">
+          <div class="lbl">Amount (₹)</div>
+          <div class="val" id="extracted-amount">—</div>
+        </div>
+        <div class="u-stat-tile">
+          <div class="lbl">CO₂ Est.</div>
+          <div class="val u-co2-highlight" id="extracted-co2">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" class="u-no-pad-overflow-hidden" aria-labelledby="manual-heading">
+    <div class="u-panel-head">
+      <h3 id="manual-heading" style="font-size:15px;font-weight:600;color:var(--s700);margin-bottom:16px">Or enter your habits manually</h3>
+      <div class="calc-tabs" role="tablist" aria-label="Footprint categories">
+        <button class="ctab active" data-ctab="t" role="tab" aria-selected="true">🚗 Transport</button>
+        <button class="ctab" data-ctab="h" role="tab" aria-selected="false">🏠 Home</button>
+        <button class="ctab" data-ctab="f" role="tab" aria-selected="false">🥗 Food</button>
+        <button class="ctab" data-ctab="s" role="tab" aria-selected="false">🛍️ Shopping</button>
+      </div>
+    </div>
+
+    <div class="cpanel active" id="cp-t" role="tabpanel" aria-label="Transport inputs">
+      <div class="ig">
+        <div>
+          <label for="car-km">Car travel <small>(km/month)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="car-km" placeholder="500" min="0"/><span class="unit">km</span></div>
+          <p class="field-error" id="car-km-err">Please enter a valid non-negative number.</p>
+        </div>
+        <div>
+          <label for="car-fuel">Fuel type</label>
+          <select class="inp" id="car-fuel"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="electric">Electric</option><option value="none" selected>Don't drive</option></select>
+        </div>
+        <div>
+          <label for="flights">Flights <small>(past year)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="flights" placeholder="2" min="0"/><span class="unit">trips</span></div>
+          <p class="field-error" id="flights-err">Please enter a valid non-negative number.</p>
+        </div>
+        <div>
+          <label for="bus-km">Public transport <small>(km/month)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="bus-km" placeholder="200" min="0"/><span class="unit">km</span></div>
+          <p class="field-error" id="bus-km-err">Please enter a valid non-negative number.</p>
+        </div>
+        <div>
+          <label for="bike-km">Two-wheeler <small>(km/month)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="bike-km" placeholder="300" min="0"/><span class="unit">km</span></div>
+          <p class="field-error" id="bike-km-err">Please enter a valid non-negative number.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cpanel" id="cp-h" role="tabpanel" aria-label="Home energy inputs">
+      <div class="ig">
+        <div>
+          <label for="electricity">Electricity bill <small>(₹/month)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="electricity" placeholder="1500" min="0"/><span class="unit">₹</span></div>
+          <p class="field-error" id="electricity-err">Please enter a valid non-negative number.</p>
+        </div>
+        <div>
+          <label for="lpg">LPG cylinders <small>(per month)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="lpg" placeholder="1" min="0" step="0.5"/><span class="unit">cyl</span></div>
+          <p class="field-error" id="lpg-err">Please enter a valid non-negative number.</p>
+        </div>
+        <div>
+          <label for="household">Household size</label>
+          <select class="inp" id="household"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4" selected>4 people</option><option value="5">5+ people</option></select>
+        </div>
+        <div>
+          <label for="solar">Solar panels?</label>
+          <select class="inp" id="solar"><option value="0">No</option><option value="1">Partial offset</option><option value="2">Full offset</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="cpanel" id="cp-f" role="tabpanel" aria-label="Food and diet inputs">
+      <div class="ig">
+        <div>
+          <label for="diet">Diet type</label>
+          <select class="inp" id="diet"><option value="vegan">Vegan</option><option value="vegetarian" selected>Vegetarian</option><option value="pescatarian">Pescatarian</option><option value="omnivore">Omnivore</option><option value="meat-heavy">Meat every meal</option></select>
+        </div>
+        <div>
+          <label for="dairy">Dairy consumption</label>
+          <select class="inp" id="dairy"><option value="low">Low (weekly)</option><option value="medium" selected>Medium (daily)</option><option value="high">High (multiple/day)</option></select>
+        </div>
+        <div>
+          <label for="waste">Food waste</label>
+          <select class="inp" id="waste"><option value="low">Very little</option><option value="medium" selected>~20% wasted</option><option value="high">30%+ wasted</option></select>
+        </div>
+        <div>
+          <label for="local">Buy local/seasonal?</label>
+          <select class="inp" id="local"><option value="mostly">Mostly local</option><option value="sometimes" selected>Sometimes</option><option value="rarely">Rarely</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="cpanel" id="cp-s" role="tabpanel" aria-label="Shopping inputs">
+      <div class="ig">
+        <div>
+          <label for="clothes">New clothes <small>(items/month)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="clothes" placeholder="3" min="0"/><span class="unit">items</span></div>
+          <p class="field-error" id="clothes-err">Please enter a valid non-negative number.</p>
+        </div>
+        <div>
+          <label for="orders">Online orders <small>(per month)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="orders" placeholder="5" min="0"/><span class="unit">orders</span></div>
+          <p class="field-error" id="orders-err">Please enter a valid non-negative number.</p>
+        </div>
+        <div>
+          <label for="electronics">Electronics <small>(past year)</small></label>
+          <div class="inp-row"><input class="inp" type="number" id="electronics" placeholder="1" min="0"/><span class="unit">items</span></div>
+          <p class="field-error" id="electronics-err">Please enter a valid non-negative number.</p>
+        </div>
+        <div>
+          <label for="recycle">Recycle regularly?</label>
+          <select class="inp" id="recycle"><option value="always">Yes, always</option><option value="sometimes" selected>Sometimes</option><option value="rarely">Rarely</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-pad-footer">
+      <button class="btn-main btn-green" id="calc-btn" class="u-mt-8">🌱 Calculate & Get AI Insights →</button>
+
+      <div class="result-wrap" id="result-wrap" aria-live="polite">
+        <div class="divider"></div>
+        <div class="result-hero">
+          <div>
+            <div style="font-size:13px;color:var(--s500);margin-bottom:6px">Your estimated annual footprint</div>
+            <div class="score-big" id="r-score">0.00</div>
+            <div class="score-unit">tonnes CO₂e / year</div>
+            <span class="grade-badge" id="r-grade">–</span>
+          </div>
+          <div style="flex:1;min-width:240px">
+            <div class="future-chart">
+              <h4 class="chart-title">🔮 5-year forecast: with vs without action</h4>
+              <div class="chart-lines">
+                <svg class="chart-svg" id="forecast-svg" viewBox="0 0 400 120" preserveAspectRatio="none" role="img" aria-label="Line chart comparing projected carbon footprint over 5 years with and without taking action, against the 2 tonne target"></svg>
+              </div>
+              <div style="display:flex;gap:16px;margin-top:8px;font-size:12px">
+                <span style="color:var(--r500)">● No action</span>
+                <span style="color:var(--g600)">● With AI plan</span>
+                <span style="color:var(--a500)">● Target (2t)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bar-r"><span class="bar-label">🚗 Transport</span><div class="bar-track"><div class="bar-fill" id="b-t" style="width:0%;background:var(--b500)"></div></div><span class="bar-val" id="v-t">0t</span></div>
+          <div class="bar-r"><span class="bar-label">🏠 Home</span><div class="bar-track"><div class="bar-fill" id="b-h" style="width:0%;background:var(--a500)"></div></div><span class="bar-val" id="v-h">0t</span></div>
+          <div class="bar-r"><span class="bar-label">🥗 Food</span><div class="bar-track"><div class="bar-fill" id="b-f" style="width:0%;background:var(--g500)"></div></div><span class="bar-val" id="v-f">0t</span></div>
+          <div class="bar-r"><span class="bar-label">🛍️ Shopping</span><div class="bar-track"><div class="bar-fill" id="b-s" style="width:0%;background:var(--r400)"></div></div><span class="bar-val" id="v-s">0t</span></div>
+        </div>
+
+        <div class="ai-insight">
+          <h4 class="ai-insight-head">✨ AI Analysis</h4>
+          <p id="ai-insight-text">Calculating personalised insights...</p>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+          <button class="btn-main btn-green" id="gen-plan-btn" class="u-small-btn">📅 Generate My 30-Day Plan →</button>
+          <button class="btn-main btn-ghost" id="ask-coach-btn" class="u-small-btn">🤖 Ask AI Coach</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- AI COACH -->
+<div class="page" id="page-ai">
+  <div class="sh">
+    <p class="eyebrow">AI Carbon Coach</p>
+    <h2>Ask me anything</h2>
+    <p class="sh-sub">Powered by Groq + Llama — get personalised advice, tips, and answers about reducing your carbon footprint.</p>
+  </div>
+
+  <section class="chat-wrap" aria-label="AI coach chat">
+    <div class="chat-header">
+      <div class="ai-avatar" aria-hidden="true">🌿</div>
+      <div class="chat-info">
+        <h3>EcoAI Coach</h3>
+        <p><span class="online-dot" aria-hidden="true"></span>Online — powered by Groq AI</p>
+      </div>
+    </div>
+    <div class="messages" id="chat-messages" role="log" aria-live="polite" aria-label="Chat conversation">
+      <div class="msg ai">Hi! 👋 I'm your personal AI carbon coach. I can help you understand your footprint, suggest reductions, explain climate concepts, or create a personalised action plan. What would you like to explore today?</div>
+    </div>
+    <div class="quick-chips" id="quick-chips">
+      <button class="chip" type="button">What are the easiest ways to reduce my footprint?</button>
+      <button class="chip" type="button">How does diet affect carbon emissions?</button>
+      <button class="chip" type="button">Is electric vehicle worth it in India?</button>
+      <button class="chip" type="button">How to offset my flight emissions?</button>
+    </div>
+    <div class="chat-input-row">
+      <label for="chat-inp" class="sr-only">Ask the AI coach a question</label>
+      <input class="chat-inp" id="chat-inp" placeholder="Ask about carbon footprint, tips, climate..." maxlength="500"/>
+      <button class="send-btn" id="chat-send-btn" aria-label="Send message">➤</button>
+    </div>
+  </section>
+</div>
+
+<!-- 30-DAY PLAN -->
+<div class="page" id="page-plan">
+  <div class="sh">
+    <p class="eyebrow">AI Action Plan</p>
+    <h2>Your 30-Day Reduction Plan</h2>
+    <p class="sh-sub">AI-generated steps tailored to your biggest emission sources. Check off tasks to earn XP.</p>
+  </div>
+
+  <div class="plan-generating" id="plan-generating" role="status" aria-live="polite">
+    <div class="plan-spinner" aria-hidden="true"></div>
+    <h3 style="font-size:16px;font-weight:600;color:var(--s700);margin-bottom:8px">AI is building your plan...</h3>
+    <p style="font-size:14px;color:var(--s500)">Analysing your footprint and generating personalised actions</p>
+  </div>
+
+  <div id="plan-content">
+    <section class="streak-banner" aria-label="Your progress">
+      <div>
+        <div class="streak-num" id="streak-count">0</div>
+        <div class="streak-label">🔥 day streak</div>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-label"><span>Level <span id="xp-level">1</span> Eco Warrior</span><span><span id="xp-cur">0</span> / <span id="xp-max">100</span> XP</span></div>
+        <div class="xp-track" role="progressbar" aria-label="XP progress" aria-valuemin="0" aria-valuemax="100"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+      </div>
+      <div class="u-text-right">
+        <div style="font-size:24px;font-weight:700" id="tasks-done">0/30</div>
+        <div class="u-stat-caption">tasks completed</div>
+      </div>
+    </section>
+
+    <div class="plan-grid" id="plan-grid"></div>
+  </div>
+</div>
+
+<!-- BADGES -->
+<div class="page" id="page-badges">
+  <div class="sh">
+    <p class="eyebrow">Achievements</p>
+    <h2>Your Eco Badges</h2>
+    <p class="sh-sub">Complete actions and milestones to earn badges. Show the world your commitment.</p>
+  </div>
+
+  <section class="streak-banner" class="u-mt-32" aria-label="Badge summary">
+    <div><div class="streak-num" id="badge-streak">0</div><div class="streak-label">🔥 day streak</div></div>
+    <div class="u-text-center"><div class="u-big-stat" id="badge-count">0</div><div class="u-stat-caption">badges earned</div></div>
+    <div class="u-text-right"><div class="u-big-stat" id="total-xp">0</div><div class="u-stat-caption">total XP</div></div>
+  </section>
+
+  <section class="badges-grid" aria-label="Achievement badges">
+    <div class="badge-card locked" id="bdg-first"><span class="badge-icon" aria-hidden="true">🌱</span><h3>First Step</h3><p>Complete your first calculation</p></div>
+    <div class="badge-card locked" id="bdg-planner"><span class="badge-icon" aria-hidden="true">📅</span><h3>Planner</h3><p>Generate your 30-day plan</p></div>
+    <div class="badge-card locked" id="bdg-7day"><span class="badge-icon" aria-hidden="true">🔥</span><h3>Week Warrior</h3><p>7-day streak</p></div>
+    <div class="badge-card locked" id="bdg-10tasks"><span class="badge-icon" aria-hidden="true">✅</span><h3>Action Taker</h3><p>Complete 10 plan tasks</p></div>
+    <div class="badge-card locked" id="bdg-chat"><span class="badge-icon" aria-hidden="true">🤖</span><h3>AI Learner</h3><p>Ask AI Coach 3 questions</p></div>
+    <div class="badge-card locked" id="bdg-scan"><span class="badge-icon" aria-hidden="true">📸</span><h3>Bill Scanner</h3><p>Use the AI bill scanner</p></div>
+    <div class="badge-card locked" id="bdg-low"><span class="badge-icon" aria-hidden="true">🌍</span><h3>Climate Hero</h3><p>Footprint below 2t/year</p></div>
+    <div class="badge-card locked" id="bdg-allcat"><span class="badge-icon" aria-hidden="true">🎯</span><h3>Full Tracker</h3><p>Fill all 4 categories</p></div>
+  </section>
+</div>
+
+<section class="cta-band" aria-labelledby="cta-heading">
+  <h2 id="cta-heading">Every tonne counts.</h2>
+  <p>Start tracking today, build habits that last, and be part of India's climate solution.</p>
+  <button class="btn-white" data-nav="calc">Calculate My Footprint →</button>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <div class="foot-brand">🌿 EcoTrace AI</div>
+    <p style="font-size:13px;margin-top:4px">AI-powered carbon intelligence for India</p>
+  </div>
+  <nav class="foot-links" aria-label="Footer links">
+    <a href="https://github.com/reddydhemateja-lgtm/carbon-footprints">GitHub</a>
+  </nav>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

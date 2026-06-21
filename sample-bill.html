@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>Sample Electricity Bill</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f5f5; display: flex; justify-content: center; padding: 30px; }
+  .bill { background: white; width: 680px; border: 2px solid #333; padding: 0; }
+  .header { background: #1a5276; color: white; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .header h1 { font-size: 22px; font-weight: bold; }
+  .header p { font-size: 12px; opacity: .85; margin-top: 3px; }
+  .header-right { text-align: right; font-size: 13px; }
+  .bill-title { background: #d5dbdb; text-align: center; padding: 8px; font-size: 15px; font-weight: bold; letter-spacing: 1px; color: #1a5276; border-bottom: 2px solid #1a5276; }
+  .section { padding: 16px 24px; border-bottom: 1px solid #ddd; }
+  .section-title { font-size: 11px; font-weight: bold; color: #1a5276; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 10px; border-bottom: 1px solid #1a5276; padding-bottom: 4px; }
+  .row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+  .row .label { color: #555; }
+  .row .value { font-weight: 600; color: #222; }
+  .highlight-box { background: #eaf2ff; border: 1.5px solid #2980b9; border-radius: 6px; padding: 14px 20px; margin: 16px 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .hbox { text-align: center; }
+  .hbox .lbl { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+  .hbox .val { font-size: 22px; font-weight: bold; color: #1a5276; }
+  .hbox .unit { font-size: 11px; color: #777; margin-top: 2px; }
+  .consumption-bar { margin: 0 24px 16px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12px; color: #555; margin-bottom: 4px; }
+  .bar-track { height: 12px; background: #eee; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #27ae60, #f39c12); border-radius: 6px; width: 73%; }
+  .tariff-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tariff-table th { background: #1a5276; color: white; padding: 7px 10px; text-align: left; }
+  .tariff-table td { padding: 6px 10px; border-bottom: 1px solid #eee; }
+  .tariff-table tr:nth-child(even) td { background: #f9f9f9; }
+  .amount-box { margin: 0 24px 16px; background: #1a5276; color: white; border-radius: 6px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .amount-box .lbl { font-size: 13px; opacity: .85; }
+  .amount-box .amount { font-size: 32px; font-weight: bold; }
+  .amount-box .due { font-size: 11px; opacity: .75; margin-top: 2px; }
+  .footer { background: #f8f9fa; padding: 12px 24px; display: flex; justify-content: space-between; font-size: 11px; color: #777; }
+  .barcode { font-size: 9px; letter-spacing: 3px; color: #333; font-family: monospace; }
+  .divider { height: 1px; background: #ddd; margin: 0 24px; }
+  .co2-row { display: flex; align-items: center; gap: 10px; background: #eafaf1; border: 1px solid #a9dfbf; border-radius: 6px; padding: 10px 14px; margin: 0 24px 16px; font-size: 13px; }
+  .co2-icon { font-size: 20px; }
+  .co2-text { color: #1e8449; }
+  .co2-text strong { font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="bill">
+  <div class="header">
+    <div>
+      <h1>⚡ APSPDCL</h1>
+      <p>Andhra Pradesh Southern Power Distribution Company Ltd.</p>
+      <p style="margin-top:6px;font-size:11px">Customer Care: 1912 | www.apspdcl.in</p>
+    </div>
+    <div class="header-right">
+      <div style="font-size:11px;opacity:.8">Bill No.</div>
+      <div style="font-size:16px;font-weight:bold">TRP/2024/05/00847362</div>
+      <div style="font-size:11px;margin-top:6px;opacity:.8">Bill Date</div>
+      <div style="font-size:14px;font-weight:bold">31-MAY-2024</div>
+    </div>
+  </div>
+
+  <div class="bill-title">ELECTRICITY BILL — DOMESTIC CONSUMER</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #ddd;">
+    <div class="section" style="border-right:1px solid #ddd;border-bottom:none;">
+      <div class="section-title">Consumer Details</div>
+      <div class="row"><span class="label">Consumer No.</span><span class="value">AP-TRP-047291</span></div>
+      <div class="row"><span class="label">Name</span><span class="value">Sri Ravi Kumar</span></div>
+      <div class="row"><span class="label">Address</span><span class="value">14-2-45, Gandhi Nagar</span></div>
+      <div class="row"><span class="label">City</span><span class="value">Tirupati - 517 501</span></div>
+      <div class="row"><span class="label">Category</span><span class="value">Domestic LT-1</span></div>
+      <div class="row"><span class="label">Phase</span><span class="value">Single Phase</span></div>
+    </div>
+    <div class="section" style="border-bottom:none;">
+      <div class="section-title">Meter Details</div>
+      <div class="row"><span class="label">Meter No.</span><span class="value">MET-2847193</span></div>
+      <div class="row"><span class="label">Previous Reading</span><span class="value">4,821 kWh</span></div>
+      <div class="row"><span class="label">Present Reading</span><span class="value">5,090 kWh</span></div>
+      <div class="row"><span class="label">Reading Date</span><span class="value">29-MAY-2024</span></div>
+      <div class="row"><span class="label">Billing Period</span><span class="value">01 APR – 30 MAY 2024</span></div>
+      <div class="row"><span class="label">No. of Days</span><span class="value">60 days</span></div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="hbox">
+      <div class="lbl">Units Consumed</div>
+      <div class="val">269</div>
+      <div class="unit">kWh this bill</div>
+    </div>
+    <div class="hbox">
+      <div class="lbl">Sanctioned Load</div>
+      <div class="val">3.0</div>
+      <div class="unit">kW</div>
+    </div>
+    <div class="hbox">
+      <div class="lbl">Avg Daily Usage</div>
+      <div class="val">4.5</div>
+      <div class="unit">kWh / day</div>
+    </div>
+  </div>
+
+  <div class="consumption-bar">
+    <div class="bar-label"><span>Your usage vs. category average (368 kWh)</span><span>269 / 368 kWh</span></div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Tariff Calculation (LT-1 Domestic)</div>
+    <table class="tariff-table">
+      <thead>
+        <tr><th>Slab</th><th>Units</th><th>Rate (₹/kWh)</th><th>Amount (₹)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0 – 50 units (Free)</td><td>50</td><td>0.00</td><td>0.00</td></tr>
+        <tr><td>51 – 100 units</td><td>50</td><td>1.50</td><td>75.00</td></tr>
+        <tr><td>101 – 200 units</td><td>100</td><td>3.00</td><td>300.00</td></tr>
+        <tr><td>201 – 300 units</td><td>69</td><td>5.00</td><td>345.00</td></tr>
+        <tr><td colspan="3" style="text-align:right;font-weight:bold">Energy Charges</td><td><strong>₹ 720.00</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Bill Summary</div>
+    <div class="row"><span class="label">Energy Charges</span><span class="value">₹ 720.00</span></div>
+    <div class="row"><span class="label">Fixed / Demand Charges</span><span class="value">₹ 30.00</span></div>
+    <div class="row"><span class="label">Electricity Duty (5%)</span><span class="value">₹ 37.50</span></div>
+    <div class="row"><span class="label">Meter Rent</span><span class="value">₹ 10.00</span></div>
+    <div class="row"><span class="label">Previous Arrears</span><span class="value">₹ 0.00</span></div>
+    <div class="row" style="border-top:1px dashed #aaa;padding-top:8px;margin-top:4px">
+      <span class="label" style="font-weight:bold;color:#222">Total Amount Payable</span>
+      <span class="value" style="color:#1a5276;font-size:16px">₹ 797.50</span>
+    </div>
+  </div>
+
+  <div class="amount-box">
+    <div>
+      <div class="lbl">Net Amount Due</div>
+      <div class="amount">₹ 797.50</div>
+      <div class="due">Due Date: 15-JUN-2024 | Late fee ₹ 50 after due date</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:11px;opacity:.8;margin-bottom:4px">Pay via UPI / Net Banking</div>
+      <div style="font-size:13px;font-weight:bold">UPI: apspdcl@sbi</div>
+    </div>
+  </div>
+
+  <div class="co2-row">
+    <span class="co2-icon">🌿</span>
+    <span class="co2-text">Estimated CO₂ emissions this bill: <strong>220.6 kg CO₂</strong> (269 kWh × 0.82 kg CO₂/kWh)</span>
+  </div>
+
+  <div class="footer">
+    <div>
+      <div class="barcode">||| | |||| || | || ||| | |||| || | || ||| |</div>
+      <div style="margin-top:4px">TRP/2024/05/00847362 — MET-2847193</div>
+    </div>
+    <div style="text-align:right">
+      <div>This is a computer generated bill</div>
+      <div>No signature required</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
